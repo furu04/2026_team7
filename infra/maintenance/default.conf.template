@@ -1,0 +1,19 @@
+server {
+    listen 80;
+    server_name ${DOMAIN_NAME};
+
+    root /usr/share/nginx/html;
+
+    location / {
+        return 503;
+    }
+
+    error_page 503 /index.html;
+
+    location = /index.html {
+        internal;
+        error_page 404 =503 /index.html;
+        sub_filter '{{MAINTENANCE_END}}' '${MAINTENANCE_END}';
+        sub_filter_once off;
+    }
+}
