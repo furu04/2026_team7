@@ -48,3 +48,27 @@ docker compose -f docker-compose.yml.dev up
 初回はイメージのビルドや依存関係のインストールに時間がかかります。コンテナが作成・起動しただけでは準備完了ではありません。出力ログを確認し、MySQL が接続を受け付け、backend にサーバー起動ログが表示され、frontend に Vite の `ready` が表示されるまで待ってください。エラーが出た場合は `.env` と各サービスのログを確認します。
 
 準備ができたらブラウザーで <http://127.0.0.1:3000> を開きます。停止するときは起動中のターミナルで `Ctrl+C` を押してください。
+
+## コンテナ内での作業
+
+開発用 Compose を起動した状態で、各コンテナに入ってコマンドを実行できます。ライブラリの追加など、frontend のコマンドは frontend コンテナで実行してください。
+
+```sh
+docker exec -it gxpass-frontend-1 bash
+```
+
+backend コンテナには次のコマンドで入れます。
+
+```sh
+docker exec -it gxpass-backend-1 sh
+```
+
+## Storybook
+
+frontend コンテナ内で次を実行すると Storybook が起動します。
+
+```sh
+npm run storybook
+```
+
+起動後、ブラウザーで <http://127.0.0.1:6006> を開いてください。終了するときは Storybook を実行しているターミナルで `Ctrl+C` を押します。
