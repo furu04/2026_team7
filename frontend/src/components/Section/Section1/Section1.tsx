@@ -2,6 +2,7 @@ import React from 'react';
 import './Section1.css';
 import BoxFrame from '../../BoxFrame/BoxFrame';
 import dayjs from 'dayjs';
+import { getEngineerHistory } from '../../../utils/engineerHistory';
 
 interface Section1Props {
   userName: string;
@@ -16,19 +17,6 @@ interface Section1Props {
   onClickQR?: () => void;
   onClickUpdate?: () => void;
 }
-
-const getEngineerHistory = (registeredDate: string): number => {
-  const start = new Date(registeredDate);
-  const now = new Date();
-  let years = now.getFullYear() - start.getFullYear();
-  const thisYearMonthDay = new Date(
-    now.getFullYear(),
-    start.getMonth(),
-    start.getDate(),
-  );
-  if (now < thisYearMonthDay) years--;
-  return years > 0 ? years : 0;
-};
 
 const Section1: React.FC<Section1Props> = ({
   userName,
