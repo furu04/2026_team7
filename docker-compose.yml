@@ -10,6 +10,7 @@ services:
     depends_on:
       mysql:
         condition: service_healthy
+    restart: unless-stopped
 
   frontend:
     build:
@@ -19,14 +20,15 @@ services:
       - frontend_static:/output
     networks:
       - app-network
+    restart: unless-stopped
 
   mysql:
-    image: mysql:8.0
+    image: mysql:8.4
     environment:
       MYSQL_ROOT_PASSWORD: password
       MYSQL_DATABASE: engineer_card
-    ports:
-      - "3306:3306"
+    # ports:
+    #   - "127.0.0.1:3306:3306"
     volumes:
       - mysql_data:/var/lib/mysql
     healthcheck:
@@ -36,12 +38,13 @@ services:
       retries: 10
     networks:
       - app-network
+    restart: unless-stopped
 
   nginx:
     image: nginx:stable-alpine
     ports:
       - "80:80"
-      - "443:443"
+      # - "443:443"
     env_file:
       - ./infra/.env
     environment:
@@ -49,11 +52,13 @@ services:
     volumes:
       - frontend_static:/usr/share/nginx/html:ro
       - ./infra/nginx/templates:/etc/nginx/templates:ro
+      - ./infra/nginx/logs:/var/log/nginx
     networks:
       - app-network
     depends_on:
       - frontend
       - backend
+    restart: unless-stopped
 
 volumes:
   mysql_data:

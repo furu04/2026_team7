@@ -24,7 +24,7 @@ func main() {
 
 	// Cookieセッションストアを設定
 	store := cookie.NewStore([]byte(config.GetEnv("SESSION_SECRET", "secret")))
-	isSecure := config.GetEnv("COOKIE_SECURE", "false") == "true"
+	isSecure := config.GetEnv("COOKIE_SECURE", "true") == "true"
 
 	store.Options(sessions.Options{
 		Path:		"/",

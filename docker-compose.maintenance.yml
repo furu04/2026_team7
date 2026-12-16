@@ -1,0 +1,15 @@
+services:
+  nginx:
+    image: nginx:stable-alpine
+    ports:
+      - "80:80"
+    env_file:
+      - ./infra/.env
+    environment:
+      - DOMAIN_NAME=${DOMAIN_NAME:-localhost}
+      - MAINTENANCE_END=${MAINTENANCE_END:-未定}
+    volumes:
+      - ./infra/maintenance/index.html:/usr/share/nginx/html/index.html:ro
+      - ./infra/maintenance/default.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - ./infra/nginx/logs:/var/log/nginx
+    restart: unless-stopped
