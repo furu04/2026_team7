@@ -52,6 +52,7 @@ services:
     volumes:
       - frontend_static:/usr/share/nginx/html:ro
       - ./infra/nginx/templates:/etc/nginx/templates:ro
+      - ./infra/nginx/logs:/var/log/nginx
     networks:
       - app-network
     depends_on:
