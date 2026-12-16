@@ -1,0 +1,153 @@
+.card-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  color: #ffffff;
+}
+
+.card-settings-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card-settings-heading {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #c5d4ea;
+}
+
+/* ---------- テーマ ---------- */
+.card-settings-themes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.card-settings-theme {
+  min-height: 64px;
+  padding: 8px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.card-settings-theme--selected {
+  border-color: #ffd34d;
+}
+
+.card-settings-theme:focus-visible {
+  outline: 3px solid #ffd34d;
+  outline-offset: 2px;
+}
+
+.card-settings-swatch {
+  width: 44px;
+  height: 18px;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.card-settings-swatch--dark {
+  background: #0b2b5c;
+}
+
+.card-settings-swatch--light {
+  background: #ffffff;
+}
+
+/* ---------- 表示する項目 ---------- */
+.card-settings-items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card-settings-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.card-settings-item input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  flex-shrink: 0;
+  accent-color: #ffd34d;
+  cursor: inherit;
+}
+
+.card-settings-item--disabled {
+  color: #9fb2cf;
+  cursor: not-allowed;
+}
+
+.card-settings-face {
+  margin-left: auto;
+  padding: 1px 6px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 4px;
+  font-size: 12px;
+  color: #c5d4ea;
+}
+
+.card-settings-note {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #c5d4ea;
+}
+
+/* スマホでは項目を 2 列にして、縦の長さを抑える */
+@media (max-width: 600px) {
+  .card-settings {
+    gap: 16px;
+  }
+
+  .card-settings-theme {
+    min-height: 48px;
+    flex-direction: row;
+  }
+
+  .card-settings-swatch {
+    width: 26px;
+    height: 16px;
+  }
+
+  .card-settings-items {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 8px;
+  }
+
+  .card-settings-item {
+    min-height: 44px;
+    gap: 10px;
+    font-size: 14px;
+  }
+
+  .card-settings-item input {
+    width: 20px;
+    height: 20px;
+  }
+
+  .card-settings-face {
+    display: none;
+  }
+}
