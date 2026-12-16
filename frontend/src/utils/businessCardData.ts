@@ -1,5 +1,5 @@
 import type { CardResponse } from '../types/card';
-import type { BusinessCardData, CardVisibility } from '../types/businessCard';
+import type { BusinessCardData, CardVisibility, QrState } from '../types/businessCard';
 
 // 名刺に載せる得意言語の数
 const MAX_LANGUAGES = 3;
@@ -15,7 +15,7 @@ const toDisplayUrl = (url: string): string =>
 // API のレスポンス（CardResponse）を、名刺に載せる形（BusinessCardData）に変換する
 export const toBusinessCardData = (
   res: CardResponse,
-  qrImageUrl: string | null,
+  qr: QrState,
   origin: string,
 ): BusinessCardData => {
   const { user_info: user, card_info: card } = res;
@@ -40,7 +40,7 @@ export const toBusinessCardData = (
     updatedAt: card?.last_updated_at ?? null,
     // バックエンドの QR（HandleGetQR）と同じ形の URL にする
     cardUrl: `${origin}/cards/${user.user_name}/`,
-    qrImageUrl,
+    qr,
     title: card?.alias_title ?? null,
     level: card?.technical_level ?? null,
     languages,

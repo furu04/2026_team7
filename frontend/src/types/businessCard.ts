@@ -11,6 +11,12 @@ export interface CardSettings {
   visibility: CardVisibility;
 }
 
+// QR コードの取得状況。画像の URL は取得できたときだけ持つ
+export type QrState =
+  | { status: 'loading' }
+  | { status: 'ready'; imageUrl: string }
+  | { status: 'error' };
+
 // 名刺に載せるデータ。API の形（CardResponse）から変換して作る
 export interface BusinessCardData {
   displayName: string;
@@ -19,7 +25,7 @@ export interface BusinessCardData {
   joinedAt: string;            // ISO
   updatedAt: string | null;    // card_info がなければ null
   cardUrl: string;             // `${origin}/cards/${userName}/`
-  qrImageUrl: string | null;   // 読み込み中は null
+  qr: QrState;                 // 読み込み中・取得済み・失敗のどれか
   title: string | null;        // card_info がなければ null
   level: number | null;
   languages: string[];         // 文字数の多い順に上位3つ

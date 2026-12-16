@@ -24,7 +24,7 @@ const SAMPLE_DATA: BusinessCardData = {
   joinedAt: '2020-01-01',
   updatedAt: '2026-02-17T14:30:00Z',
   cardUrl: 'https://gxpass.example.com/cards/tech-taro/',
-  qrImageUrl: SAMPLE_QR,
+  qr: { status: 'ready', imageUrl: SAMPLE_QR },
   title: '静寂のナイトウォッチ',
   level: 45,
   languages: ['Go', 'TypeScript', 'html'],
@@ -138,6 +138,15 @@ export const LongTexts: Story = {
 ========================= */
 export const QrLoading: Story = {
   args: {
-    data: { ...SAMPLE_DATA, qrImageUrl: null },
+    data: { ...SAMPLE_DATA, qr: { status: 'loading' } },
+  },
+};
+
+/* =========================
+   QR の取得に失敗した
+========================= */
+export const QrError: Story = {
+  args: {
+    data: { ...SAMPLE_DATA, qr: { status: 'error' } },
   },
 };

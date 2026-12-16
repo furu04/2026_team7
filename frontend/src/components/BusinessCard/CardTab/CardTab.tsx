@@ -1,0 +1,79 @@
+import './CardTab.css';
+import type { BusinessCardData, CardFace, CardVisibility } from '../../../types/businessCard';
+import type { UseCardSettingsResult } from '../../../hooks/cardSettings';
+import SegmentedControl from '../../SegmentedControl/SegmentedControl';
+import CardFront from '../CardFace/CardFront';
+import CardBack from '../CardFace/CardBack';
+import CardSettingsPanel from '../CardSettingsPanel/CardSettingsPanel';
+
+interface CardTabProps {
+  data: BusinessCardData;
+  // 項目ごとに、載せるデータがあるか（getAvailability の結果）
+  availability: CardVisibility;
+  // 設定はモーダル側で持つ（「QRのみ」タブに切り替えても設定が消えないように）
+  cardSettings: UseCardSettingsResult;
+}
+
+const FACE_OPTIONS = [
+  { value: 'front', label: '表面' },
+  { value: 'back', label: '裏面' },
+] as const satisfies readonly { value: CardFace; label: string }[];
+
+// 「名刺」タブ：プレビュー、設定、保存ボタン
+const CardTab = ({ data, availability, cardSettings }: CardTabProps) => {
+  const { settings, face, setFace, setTheme, toggleItem } = cardSettings;
+
+  return (
+    <div className="card-tab">
+      <div className="card-tab-preview">
+        <SegmentedControl
+          ariaLabel="プレビューする面"
+          size="sm"
+          options={FACE_OPTIONS}
+          value={face}
+          onChange={setFace}
+        />
+        {/* 実寸の名刺を、画面の幅に合わせて拡大して見せる */}
+        <div className="card-tab-frame">
+          <div className="card-tab-scaler">
+            {face === 'front' ? (
+              <CardFront data={data} settings={settings} />
+            ) : (
+              <CardBack data={data} settings={settings} />
+            )}
+          </div>
+        </div>
+        <p className="card-tab-caption">
+          実寸 91 × 55 mm（標準の名刺サイズ）
+          <span className="card-tab-caption-png">・PNGは 1075 × 650 px（300dpi）で保存</span>
+        </p>
+      </div>
+
+      <div className="card-tab-side">
+        <div className="card-tab-settings">
+          <CardSettingsPanel
+            settings={settings}
+            availability={availability}
+            onThemeChange={setTheme}
+            onToggleItem={toggleItem}
+          />
+        </div>
+
+        {/* TODO: 保存の処理（useCardExport）は次の段階でつなぐ。それまではボタンを押せない */}
+        <div className="card-tab-actions">
+          <p className="card-tab-message" role="status" />
+          <div className="card-tab-buttons">
+            <button type="button" className="card-tab-button card-tab-button--primary" disabled>
+              PNGで保存
+            </button>
+            <button type="button" className="card-tab-button" disabled>
+              PDFで保存（印刷用）
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default CardTab;

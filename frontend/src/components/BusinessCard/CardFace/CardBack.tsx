@@ -39,10 +39,16 @@ const CardBack = ({ data, settings, ref }: CardFaceProps) => {
     <div ref={ref} className={`bc-face bc-face--${theme}`}>
       <div className="bc-back-main">
         <div className="bc-qr">
-          {data.qrImageUrl ? (
-            <img src={data.qrImageUrl} alt="スキルカードのURLのQRコード" />
-          ) : (
-            <span className="bc-qr-loading">QRコードを読み込み中…</span>
+          {data.qr.status === 'ready' && (
+            <img src={data.qr.imageUrl} alt="スキルカードのURLのQRコード" />
+          )}
+          {data.qr.status === 'loading' && (
+            <span className="bc-qr-message">QRコードを読み込み中…</span>
+          )}
+          {data.qr.status === 'error' && (
+            <span className="bc-qr-message bc-qr-message--error" role="alert">
+              QRコードを取得できませんでした
+            </span>
           )}
         </div>
 

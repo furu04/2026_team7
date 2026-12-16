@@ -1,0 +1,193 @@
+.card-tab {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  color: #ffffff;
+}
+
+/* ---------- プレビュー ---------- */
+.card-tab-preview {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 24px;
+}
+
+/* 名刺（344×208px）を 1.6 倍にして見せる枠。拡大後の大きさに合わせておく */
+.card-tab-frame {
+  --card-scale: 1.6;
+  width: calc(344px * var(--card-scale));
+  height: calc(208px * var(--card-scale));
+  flex-shrink: 0;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+}
+
+.card-tab-scaler {
+  width: 344px;
+  height: 208px;
+  transform: scale(var(--card-scale));
+  transform-origin: top left;
+}
+
+.card-tab-caption {
+  margin: 0;
+  font-size: 13px;
+  color: #c5d4ea;
+  text-align: center;
+}
+
+/* ---------- 設定と保存 ---------- */
+.card-tab-side {
+  width: 330px;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  border-left: 1px solid rgba(255, 255, 255, 0.22);
+  padding: 26px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  overflow-y: auto;
+}
+
+.card-tab-actions {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card-tab-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card-tab-button {
+  height: 48px;
+  border: 2px solid #ffffff;
+  border-radius: 999px;
+  background: transparent;
+  color: #ffffff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.card-tab-button--primary {
+  background: #ffffff;
+  color: #0b2f63;
+  font-size: 16px;
+}
+
+.card-tab-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.card-tab-button:focus-visible {
+  outline: 3px solid #ffd34d;
+  outline-offset: 2px;
+}
+
+.card-tab-message {
+  order: 1;
+  margin: 0;
+  min-height: 18px;
+  font-size: 12px;
+  color: #c5d4ea;
+  text-align: center;
+}
+
+/* ---------- 画面が狭いとき：縦に並べる ---------- */
+@media (max-width: 960px) {
+  .card-tab {
+    flex-direction: column;
+    overflow-y: auto;
+  }
+
+  .card-tab-side {
+    width: auto;
+    border-left: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+    overflow: visible;
+  }
+}
+
+/* ---------- スマホ ---------- */
+@media (max-width: 600px) {
+  .card-tab {
+    overflow: hidden;
+  }
+
+  .card-tab-preview {
+    flex: none;
+    gap: 14px;
+    padding: 16px 16px 0;
+  }
+
+  /* 画面幅（左右の余白 16px ずつを除く）にほぼ収まる倍率にする */
+  .card-tab-frame {
+    --card-scale: 1.04;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+  }
+
+  .card-tab-caption {
+    margin-top: -4px;
+    font-size: 12px;
+  }
+
+  .card-tab-caption-png {
+    display: none;
+  }
+
+  .card-tab-side {
+    flex: 1;
+    min-height: 0;
+    padding: 0;
+    gap: 0;
+    border-top: 0;
+  }
+
+  .card-tab-settings {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 16px;
+  }
+
+  /* 保存ボタンは画面の下に固定する */
+  .card-tab-actions {
+    margin-top: 0;
+    gap: 6px;
+    padding: 8px 16px 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+    background: #0a2955;
+  }
+
+  .card-tab-message {
+    order: 0;
+  }
+
+  .card-tab-buttons {
+    order: 1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card-tab-button,
+  .card-tab-button--primary {
+    font-size: 14px;
+  }
+}
+
+/* 幅の狭いスマホ（iPhone SE など 375px 未満）では少し縮める */
+@media (max-width: 374px) {
+  .card-tab-frame {
+    --card-scale: 0.9;
+  }
+}

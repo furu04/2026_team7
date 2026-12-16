@@ -252,10 +252,16 @@
   image-rendering: pixelated;
 }
 
-.bc-qr-loading {
+.bc-qr-message {
   font-size: 8px;
+  line-height: 1.5;
   color: #4a5873;
   text-align: center;
+}
+
+.bc-qr-message--error {
+  color: #b42318;
+  font-weight: 700;
 }
 
 .bc-back-info {

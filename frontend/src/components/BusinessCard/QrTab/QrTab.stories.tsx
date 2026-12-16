@@ -23,7 +23,7 @@ const meta: Meta<typeof QrTab> = {
   args: {
     userName: 'tech-taro',
     cardUrl: 'https://gxpass.example.com/cards/tech-taro/',
-    qrImageUrl: SAMPLE_QR,
+    qr: { status: 'ready', imageUrl: SAMPLE_QR },
   },
 };
 
@@ -41,7 +41,16 @@ export const Default: Story = {};
 ========================= */
 export const Loading: Story = {
   args: {
-    qrImageUrl: null,
+    qr: { status: 'loading' },
+  },
+};
+
+/* =========================
+   QR の取得に失敗した
+========================= */
+export const FetchError: Story = {
+  args: {
+    qr: { status: 'error' },
   },
 };
 
