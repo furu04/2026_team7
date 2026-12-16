@@ -11,4 +11,5 @@ services:
     volumes:
       - ./infra/maintenance/index.html:/usr/share/nginx/html/index.html:ro
       - ./infra/maintenance/default.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - ./infra/nginx/logs:/var/log/nginx
     restart: unless-stopped
