@@ -1,0 +1,320 @@
+/*
+  名刺の表面・裏面に共通のスタイル
+  - 大きさは実寸（91×55mm = 344×208px）で固定する。PNG はこれを 3.125 倍にして書き出す
+  - ほかの部品の CSS（.card や .box など）とぶつからないよう、クラス名はすべて bc- から始める
+*/
+
+/* ---------- テーマ（色はここだけで決める） ---------- */
+.bc-face--dark {
+  --bc-bg: #0b2b5c;
+  --bc-fg: #ffffff;
+  --bc-sub: #b9c8e0;
+  --bc-frame: rgba(220, 224, 230, 0.85);
+  --bc-box-bg: rgba(255, 255, 255, 0.08);
+  --bc-box-border: rgba(220, 224, 230, 0.6);
+  --bc-rule: rgba(220, 224, 230, 0.35);
+  --bc-accent: #ffd34d;
+  --bc-qr-border: #ffffff;
+}
+
+.bc-face--light {
+  --bc-bg: #ffffff;
+  --bc-fg: #0b1f3f;
+  --bc-sub: #4a5873;
+  --bc-frame: #0b2b5c;
+  --bc-box-bg: #eef3fa;
+  --bc-box-border: #9fb2cf;
+  --bc-rule: #c9d4e5;
+  --bc-accent: #0b5cad;
+  --bc-qr-border: #9fb2cf;
+}
+
+/* ---------- 名刺の外枠 ---------- */
+.bc-face {
+  position: relative;
+  width: 344px;
+  height: 208px;
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: 14px 16px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  background: var(--bc-bg);
+  color: var(--bc-fg);
+  font-family: 'Noto Sans JP', system-ui, sans-serif;
+  text-align: left;
+  /* 印刷するときも背景色を出す */
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* 内側の細い枠線 */
+.bc-face::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1.5px solid var(--bc-frame);
+  pointer-events: none;
+}
+
+.bc-face * {
+  box-sizing: border-box;
+}
+
+/* 小さなラベル（「エンジニア名」「称号」など） */
+.bc-label {
+  font-size: 8px;
+  letter-spacing: 0.08em;
+  color: var(--bc-sub);
+}
+
+.bc-sub {
+  color: var(--bc-sub);
+}
+
+/* LV・GXPass のロゴなど、ゲーム風の数字と英字 */
+.bc-display {
+  font-family: 'Rajdhani', 'Noto Sans JP', system-ui, sans-serif;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* 角丸の箱（LV・称号） */
+.bc-box {
+  border: 1.5px solid var(--bc-box-border);
+  background: var(--bc-box-bg);
+  border-radius: 7px;
+}
+
+/* 下の行（更新日・名前・ロゴ） */
+.bc-footer {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.bc-logo {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+}
+
+/* ---------- 表面 ---------- */
+.bc-front-top {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.bc-avatar {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  border: 3px solid #cfcfcf;
+  background: #f2f2f2;
+  object-fit: cover;
+  display: block;
+}
+
+.bc-identity {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.bc-name {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.2;
+  /* 長い名前は 1 行に収めて末尾を省略する */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bc-id {
+  font-size: 9.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bc-history {
+  margin-top: 3px;
+  font-size: 9px;
+}
+
+.bc-history strong {
+  font-size: 11px;
+  color: var(--bc-fg);
+}
+
+.bc-level {
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.bc-level-label {
+  font-size: 10px;
+  color: var(--bc-sub);
+}
+
+.bc-level-value {
+  font-size: 29px;
+  color: var(--bc-accent);
+}
+
+.bc-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 4px 10px;
+}
+
+.bc-title-value {
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bc-languages {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.bc-languages .bc-label {
+  margin-right: 3px;
+}
+
+.bc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 7px;
+  border: 1px solid var(--bc-box-border);
+  border-radius: 999px;
+  font-size: 9.5px;
+  font-weight: 500;
+}
+
+.bc-chip-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.bc-updated {
+  font-size: 8px;
+}
+
+/* ---------- 裏面 ---------- */
+.bc-back-main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+/* QR は読み取りやすいよう、どのテーマでも白地に置き、周りに余白を取る */
+.bc-qr {
+  width: 119px;
+  height: 119px;
+  flex-shrink: 0;
+  padding: 9px;
+  background: #ffffff;
+  border: 1px solid var(--bc-qr-border);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bc-qr img {
+  width: 99px;
+  height: 99px;
+  display: block;
+  image-rendering: pixelated;
+}
+
+.bc-qr-loading {
+  font-size: 8px;
+  color: #4a5873;
+  text-align: center;
+}
+
+.bc-back-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bc-url {
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.35;
+  word-break: break-all;
+}
+
+.bc-list {
+  margin: 4px 0 0;
+  padding: 6px 0 0;
+  list-style: none;
+  border-top: 1px solid var(--bc-rule);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.bc-list li {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 9px;
+  line-height: 1.4;
+  min-width: 0;
+}
+
+.bc-list li span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bc-icon {
+  width: 9px;
+  height: 9px;
+  flex-shrink: 0;
+}
+
+.bc-owner {
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bc-owner .bc-sub {
+  font-weight: 400;
+  font-size: 8px;
+}
