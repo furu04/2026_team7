@@ -88,3 +88,15 @@ export const MaxLevel: Story = {
     updatedDate: '2026.02.01 00:00:00',
   },
 };
+
+/* =========================
+   自分のページ（「名刺・QR」と「スキル更新」ボタンが出る）
+========================= */
+
+export const Self: Story = {
+  args: {
+    ...Default.args,
+    is_self: true,
+    is_update: true,
+  },
+};

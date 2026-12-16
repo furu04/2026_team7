@@ -92,18 +92,28 @@ body {
   font-weight: bold;
   text-align: center;
 }
-.qr-btn {
+/* 「名刺・QR」ボタン：名前の枠の右下に置く */
+.card-btn {
   position: absolute;
   right: 20px;
   bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  box-sizing: border-box;
   background: white;
   color: rgb(0 0 0 / 0.5);
   border: none;
-  padding: 5px 15px;
+  padding: 5px 16px;
   border-radius: 10px;
   font-weight: bold;
   cursor: pointer;
   font-size: 18px;
+}
+.card-btn:focus-visible {
+  outline: 3px solid #ffd34d;
+  outline-offset: 3px;
 }
 .middle-row {
   display: flex;
@@ -217,10 +227,6 @@ body {
     gap: 8px;
   }
 
-  .qr-btn {
-    width: 20%;
-    margin-top: 8px;
-  }
 
   .name {
     text-align: left;
@@ -377,18 +383,17 @@ body {
     text-align: left;
   }
 
-  /* QRボタンをIDと同じ右端のラインに配置 */
-  .qr-btn {
-    position: absolute; /* 自由配置 */
-    right: 15px; /* 右端からの距離（paddingと同じにすると綺麗） */
-    bottom: 15px; /* 下端からの距離（IDと同じ高さに調整） */
-
-    /* ボタンが細くならないように固定 */
-    width: auto;
-    padding: 5px 15px;
-    font-size: 14px;
+  /* 「名刺・QR」ボタンは ID の下に横幅いっぱいで置く（名前や ID が長くても重ならず、押しやすい） */
+  .card-btn {
+    order: 4;
+    position: static;
+    width: 100%;
+    height: 44px;
+    margin-top: 10px;
+    justify-content: center;
+    padding: 0 16px;
+    font-size: 16px;
     white-space: nowrap;
-    border-radius: 8px;
   }
 
   /* IDテキスト */

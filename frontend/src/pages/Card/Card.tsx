@@ -1,5 +1,4 @@
-import './Card.css';
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { useCardInfo } from '../../hooks/cardInfo';
 import BodyFrame from '../../components/BodyFrame/BodyFrame';
 import Section1 from '../../components/Section/Section1/Section1';
@@ -7,11 +6,13 @@ import Section2 from '../../components/Section/Section2/Section2';
 import Section3 from '../../components/Section/Section3/Section3';
 import Section4 from '../../components/Section/Section4/Section4';
 import Section5 from '../../components/Section/Section5/Section5';
-import QR from '../../components/QR/QR';
+import BusinessCardModal from '../../components/BusinessCard/BusinessCardModal/BusinessCardModal';
 import { useParams, useNavigate } from 'react-router-dom';
 
 const Card = () => {
-  const [showQR, setShowQR] = useState(false);
+  const [showBusinessCard, setShowBusinessCard] = useState(false);
+  // モーダルに渡す関数を描画のたびに作り直さないよう、useCallback で固定する
+  const closeBusinessCard = useCallback(() => setShowBusinessCard(false), []);
   const navigate = useNavigate();
 
   const { user_name } = useParams<{ user_name: string }>();
@@ -40,7 +41,7 @@ const Card = () => {
             updatedDate={cardInfo.card_info?.last_updated_at || cardInfo.user_info.github_joined_at}
             is_self={cardInfo.user_info.is_self}
             is_update={cardInfo.user_info.is_update}
-            onClickQR={() => setShowQR(true)}
+            onClickCard={() => setShowBusinessCard(true)}
             onClickUpdate={() => handleUpdateClick()}
           />
           <Section2
@@ -70,16 +71,9 @@ const Card = () => {
           )}
         </BodyFrame>
       </div>
-      {/*QR表示*/}
-      {showQR && (
-        <div className="qr-overlay" onClick={() => setShowQR(false)}>
-          <div className="qr-modal" onClick={(e) => e.stopPropagation()}>
-            <QR
-              onClose={() => setShowQR(false)}
-              user_name={cardInfo.user_info.user_name}
-            />
-          </div>
-        </div>
+      {/* 名刺・QR（背景の暗幕もモーダル側で持つ） */}
+      {showBusinessCard && (
+        <BusinessCardModal cardResponse={cardInfo} onClose={closeBusinessCard} />
       )}
     </>
   );
