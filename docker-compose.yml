@@ -25,8 +25,8 @@ services:
     environment:
       MYSQL_ROOT_PASSWORD: password
       MYSQL_DATABASE: engineer_card
-    ports:
-      - "3306:3306"
+    # ports:
+    #   - "127.0.0.1:3306:3306"
     volumes:
       - mysql_data:/var/lib/mysql
     healthcheck:
@@ -41,7 +41,7 @@ services:
     image: nginx:stable-alpine
     ports:
       - "80:80"
-      - "443:443"
+      # - "443:443"
     env_file:
       - ./infra/.env
     environment:
