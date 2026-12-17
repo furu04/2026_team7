@@ -1,0 +1,48 @@
+/* 画面では見えない場所に置く（display: none だと PNG に書き出せないため） */
+.bc-export-sheet {
+  position: fixed;
+  top: 0;
+  left: -10000px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  pointer-events: none;
+}
+
+/*
+  名刺の大きさの用紙。名前を付けておき（named page）、名刺の面だけに使う。
+  ほかのページを印刷するときの用紙サイズには影響しない。
+*/
+@page bc-card {
+  size: 91mm 55mm;
+  margin: 0;
+}
+
+/* 印刷するのは、useCardExport の printPdf が body に bc-printing を付けたときだけ */
+@media print {
+  body.bc-printing > :not(.bc-export-sheet) {
+    display: none !important;
+  }
+
+  body.bc-printing {
+    margin: 0;
+    background: none;
+  }
+
+  body.bc-printing .bc-export-sheet {
+    position: static;
+    display: block;
+  }
+
+  /* 1 面を 1 ページにする */
+  body.bc-printing .bc-export-sheet .bc-face {
+    page: bc-card;
+    width: 91mm;
+    height: 55mm;
+    break-after: page;
+  }
+
+  body.bc-printing .bc-export-sheet .bc-face:last-child {
+    break-after: auto;
+  }
+}

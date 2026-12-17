@@ -5,6 +5,9 @@ import SegmentedControl from '../../SegmentedControl/SegmentedControl';
 import CardFront from '../CardFace/CardFront';
 import CardBack from '../CardFace/CardBack';
 import CardSettingsPanel from '../CardSettingsPanel/CardSettingsPanel';
+import CardExportSheet from '../CardExportSheet/CardExportSheet';
+import { useCardExport } from '../../../hooks/cardExport';
+import type { ExportStatus } from '../../../hooks/cardExport';
 
 interface CardTabProps {
   data: BusinessCardData;
@@ -19,9 +22,23 @@ const FACE_OPTIONS = [
   { value: 'back', label: '裏面' },
 ] as const satisfies readonly { value: CardFace; label: string }[];
 
+// 保存ボタンの下に出すメッセージ
+const statusMessage = (status: ExportStatus, qrReady: boolean): string => {
+  if (status === 'exporting') return '画像を作っています…';
+  if (status === 'done') return '表面と裏面の2枚を保存しました';
+  if (status === 'error') return '保存できませんでした。もう一度お試しください';
+  // QR が入っていない名刺を保存しないよう、QR が用意できるまでは保存させない
+  if (!qrReady) return 'QRコードの用意ができると保存できます';
+  return '';
+};
+
 // 「名刺」タブ：プレビュー、設定、保存ボタン
 const CardTab = ({ data, availability, cardSettings }: CardTabProps) => {
   const { settings, face, setFace, setTheme, toggleItem } = cardSettings;
+  const { frontRef, backRef, exportPng, printPdf, status } = useCardExport(data.userName);
+
+  const qrReady = data.qr.status === 'ready';
+  const canSave = qrReady && status !== 'exporting';
 
   return (
     <div className="card-tab">
@@ -59,19 +76,33 @@ const CardTab = ({ data, availability, cardSettings }: CardTabProps) => {
           />
         </div>
 
-        {/* TODO: 保存の処理（useCardExport）は次の段階でつなぐ。それまではボタンを押せない */}
         <div className="card-tab-actions">
-          <p className="card-tab-message" role="status" />
+          <p className="card-tab-message" role="status">
+            {statusMessage(status, qrReady)}
+          </p>
           <div className="card-tab-buttons">
-            <button type="button" className="card-tab-button card-tab-button--primary" disabled>
+            <button
+              type="button"
+              className="card-tab-button card-tab-button--primary"
+              onClick={exportPng}
+              disabled={!canSave}
+            >
               PNGで保存
             </button>
-            <button type="button" className="card-tab-button" disabled>
+            <button
+              type="button"
+              className="card-tab-button"
+              onClick={printPdf}
+              disabled={!canSave}
+            >
               PDFで保存（印刷用）
             </button>
           </div>
         </div>
       </div>
+
+      {/* 保存用に、両面を実寸で画面の外に置いておく */}
+      <CardExportSheet data={data} settings={settings} frontRef={frontRef} backRef={backRef} />
     </div>
   );
 };
