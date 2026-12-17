@@ -42,7 +42,13 @@
   gap: 7px;
   background: var(--bc-bg);
   color: var(--bc-fg);
-  font-family: 'Noto Sans JP', system-ui, sans-serif;
+  /*
+    日本語は端末に入っているフォントを使う（Mac・iPhone はヒラギノ、Windows は游ゴシック）。
+    Web フォントにすると、PNG に書き出すたびに数 MB のフォントを埋め込むことになり遅くなるため。
+    端末のフォントは、書き出しのときも同じブラウザで描くので、埋め込まなくても PNG に入る。
+  */
+  font-family: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Yu Gothic', Meiryo,
+    'Noto Sans JP', 'Noto Sans CJK JP', system-ui, sans-serif;
   text-align: left;
   /* 印刷するときも背景色を出す */
   -webkit-print-color-adjust: exact;
@@ -75,7 +81,8 @@
 
 /* LV・GXPass のロゴなど、ゲーム風の数字と英字 */
 .bc-display {
-  font-family: 'Rajdhani', 'Noto Sans JP', system-ui, sans-serif;
+  /* Rajdhani は英数字だけの小さいフォントなので、アプリに同梱する（@fontsource/rajdhani） */
+  font-family: 'Rajdhani', 'Hiragino Sans', 'Yu Gothic UI', 'Yu Gothic', Meiryo, system-ui, sans-serif;
   font-weight: 700;
   line-height: 1;
 }

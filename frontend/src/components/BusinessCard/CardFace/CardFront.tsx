@@ -1,5 +1,7 @@
 import type { Ref } from 'react';
 import dayjs from 'dayjs';
+// LV と GXPass のロゴに使う英数字のフォント（太字・ラテン文字だけを読み込む）
+import '@fontsource/rajdhani/latin-700.css';
 import './CardFace.css';
 import type { BusinessCardData, CardSettings } from '../../../types/businessCard';
 import { getEngineerHistory } from '../../../utils/engineerHistory';

@@ -1,5 +1,9 @@
 import { http, HttpResponse } from 'msw';
 
+// QR のサンプル画像（バックエンドと同じ go-qrcode で作った 256×256 の PNG）
+const SAMPLE_QR_PNG_BASE64 =
+  'iVBORw0KGgoAAAANSUhEUgAAAQAAAAEAAQMAAABmvDolAAAABlBMVEX///8AAABVwtN+AAAB/ElEQVR42uyZMRKjMAxFP+PCpY/go/hmQG7GUXwEly48/B3JTgK7qbZCDGqSkNdo/PUlGTzxxBP/FwtJ1rg58sWSgLgjyDPeCwAwVaAF7r4kVgBhG3/YASS/isSiGTtmAchsEIh0BRO5Nc/dMEBy9QUNcb0loJqMbMBSAce8tB+ivTow/KGFPPuSXI2v9tNALg30iHI8UHvLU/th6RcHFiC9JKmQpxrEH2YniR9P8w6AK5h9Tq0fLHye1UsyTAHkJj9Vmkj6pEitraYABK6IlA9foOOBqpSWAGmjvaO+vVr9oR5q6xYAVZMg8zwMhCUdNGkCWFwRf9AmVJFcVZXyoEkLAIC0+qwqFM5z4DAFOBmmRx0FmeXYwrbjm+YtgGVoUs1cliB0M6cpQHLTiTvkpQbZ6HYgTWcDuT7QwiaNlUU3UR0PdC+lJUAOS4xB01R/mFrYPiK8DSDnJ+UEzL0lydejaC0AvbFmuAII4LMU2NFATABaS1Hs+9NYZQH6itYCsKi95eQo24H4g8TRq28BvHc9nR8C0eW5+wxLwGfvRuTJH1ZTQL88TC3wpX0oviTN095tAOj3UZtefPTtgH+t1fcBpAF/1ge99D25vRlABjjR5PCHQ2WZAIYm3y8Muj/gX9FeG3i/ASnjBleV9+MK1DbwxBNPnONPAAAA//9V/nFRTdq2iwAAAABJRU5ErkJggg==';
+
 export const handlers = [
   http.get('/api/v1/cards/:user_name', ({ params }) => {
     const { user_name } = params;
@@ -59,11 +63,12 @@ export const handlers = [
     });
   }),
 
+  // 本物の API（HandleGetQR）と同じく、QR を PNG 画像で返す
+  // （https://gxpass.example.com/cards/tech-taro/ を読み取れるサンプル）
   http.get('/api/v1/cards/:user_name/qr', () => {
-    return HttpResponse.json({
-      status: 'success',
-      qr_image_url:
-        'https://lh3.googleusercontent.com/rd-d/ALs6j_HnRrOG8TAA_gFQbjIXM9PebopGL0ycktPWyAErKy7-f7ZJTKlzY8Y8PS0n1DSw8B2eykePQW58DOyoP-TKaJg4sRl1rVoff_k5bf5socE04icBjmVv1D8iJesGgB5ei3zp-DS-44x0AnJbn0t0WDwXTlS-xI1vaY7TFsEiwYvw4FBcTMRJRQL5UTdoqFXMfF3RoR0wf2_MPkfr9KajsNoF5IOaRXhmLxcBEdVMoL7Z5ekJmk27BXmp3a8BbGDztrGS6_miN9Qawd8laApDQHg92UKEr-sDpNeUMrQH40iqED5lwltGvKDnj9zJKm-tOsjtWVSAs5fSAAN_8y2fMKWHylyP-KsF4UF7wbx9cSVJRyhOouZS6_IQJLtOf0swTTHNwOu8xp87-FFpFVxiVo4-fFayGA79O3l8Wrxsxc15r6txQtvzl6dXE714fm_fa4SbxexeVvfG8EAFjZ9zO1F3T1bvIPoW5bD8pbIiRfCA-pmdxsIzYstpvtspHvSn23rky9j24Q4I9Vmg2FlPdizAD-9WMub4TydbZoZZEkzLsInYsxirNnfA0lM7UzpJBaxM9ncS8BxKSjD3wt9RQc8R1-kNEUbuts2imALOMLiNSjEgbr1csJFZIDnAiDIUaxVvbaShAvDgl2Xg-mAiP04j1Im7rTEI5zy7zfFnji1HIAi5ep8_3hwC2aUBSNzhlLAXm8LUl4QiyXt1FpHdKBiJX32g3t4mIRTDu0TK7ArLLHtolddL7wC8_BLycsgZ9G5PaVN991wLIDyyI9svMLbS2annYuavx3vQnNXdLtoNchNBllNpsMvUcaypqiAZos-WXEkgGGhNjR1sNh5mg8qNr3Srm0VlRZAzMp8dKTGe4dWI0PeDVWRa6jnFu7vrKAP_b1nv6H8hjwovVqq1sPXp08GnFpJyZsmkwMg8c1m0g4FrN-82gD3sLaDiMwxRi2laMZ_dcqmoSjxofBcykGFK55kaKLjgyZjSPsAagsmOkbCtkIWaQunEJ9m8MAm4RsHL9X-xSjC_csE7zQwpMDX11YTzjrEADaS94Q',
+    const png = Uint8Array.from(atob(SAMPLE_QR_PNG_BASE64), (c) => c.charCodeAt(0));
+    return new HttpResponse(png, {
+      headers: { 'Content-Type': 'image/png' },
     });
   }),
 
