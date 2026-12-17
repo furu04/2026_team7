@@ -2,6 +2,7 @@ package main
 
 import (
 	"log"
+	"net/http"
 
 	"github.com/gin-contrib/sessions"
 	"github.com/gin-contrib/sessions/cookie"
@@ -23,6 +24,16 @@ func main() {
 
 	// Cookieセッションストアを設定
 	store := cookie.NewStore([]byte(config.GetEnv("SESSION_SECRET", "secret")))
+	isSecure := config.GetEnv("COOKIE_SECURE", "false") == "true"
+
+	store.Options(sessions.Options{
+		Path:		"/",
+		MaxAge: 	60 * 60 * 24 * 7,
+		HttpOnly:	true,
+		SameSite:	http.SameSiteLaxMode,
+		Secure:		isSecure,
+	})
+
 	r.Use(sessions.Sessions("session", store))
 
 	// CORSミドルウェア

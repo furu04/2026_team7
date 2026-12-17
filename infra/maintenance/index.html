@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>メンテナンス中 | GXPass</title>
+    <!--
+      メンテナンスページ（nginx から直接返す静的ページ）
+      - アプリ（React / backend）が止まっていても表示できるよう、外部ファイルに頼らず CSS・画像をすべてインラインで持つ
+      - 配色・タイトルの書体はトップページ（frontend/src/App.css, pages/Top/Top.css）に合わせている
+    -->
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 16px;
+        background: linear-gradient(
+          180deg,
+          #002060 0%,
+          #0070c0 35%,
+          #0070c0 65%,
+          #002060 100%
+        );
+        background-attachment: fixed;
+        color: #ffffff;
+        font-family:
+          system-ui,
+          -apple-system,
+          'Hiragino Sans',
+          'Noto Sans JP',
+          'Yu Gothic UI',
+          Meiryo,
+          sans-serif;
+        line-height: 1.7;
+        text-align: center;
+      }
+
+      .maintenance {
+        width: 100%;
+        max-width: 640px;
+      }
+
+      .product-title {
+        margin: 0 0 32px;
+        font-family: serif;
+        font-size: 4.5rem;
+        font-weight: bold;
+        letter-spacing: 0.02em;
+        line-height: 1.1;
+        text-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      .card {
+        padding: 40px 32px;
+        border-radius: 16px;
+        background-color: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        box-shadow: 0 6px 25px rgba(0, 0, 0, 0.3);
+      }
+
+      .icon {
+        width: 64px;
+        height: 64px;
+        margin: 0 auto 16px;
+        display: block;
+        animation: spin 6s linear infinite;
+      }
+
+      .main-message {
+        margin: 0 0 16px;
+        font-size: 2rem;
+        font-weight: bold;
+      }
+
+      .sub-message {
+        margin: 0;
+        font-size: 1.05rem;
+        opacity: 0.95;
+      }
+
+      .schedule {
+        margin: 28px 0 0;
+        padding: 16px 20px;
+        border-radius: 12px;
+        background-color: #ffffff;
+        color: #002060;
+      }
+
+      .schedule dt {
+        font-size: 0.9rem;
+        font-weight: bold;
+        opacity: 0.8;
+      }
+
+      .schedule dd {
+        margin: 4px 0 0;
+        font-size: 1.15rem;
+        font-weight: bold;
+      }
+
+      .footer-note {
+        margin: 24px 0 0;
+        font-size: 0.9rem;
+        opacity: 0.8;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .icon {
+          animation: none;
+        }
+      }
+
+      @media screen and (max-width: 768px) {
+        .product-title {
+          font-size: 3.2rem;
+          margin-bottom: 24px;
+        }
+
+        .card {
+          padding: 32px 20px;
+        }
+
+        .main-message {
+          font-size: 1.5rem;
+        }
+
+        .sub-message {
+          font-size: 0.95rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="maintenance">
+      <h1 class="product-title">GXPass</h1>
+
+      <section class="card" aria-labelledby="maintenance-heading">
+        <!-- 歯車アイコン -->
+        <svg
+          class="icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="3" />
+          <path
+            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"
+          />
+        </svg>
+
+        <h2 id="maintenance-heading" class="main-message">ただいまメンテナンス中です</h2>
+        <p class="sub-message">
+          サービスの品質向上のため、メンテナンスを行っています。<br />
+          ご不便をおかけしますが、終了まで今しばらくお待ちください。
+        </p>
+
+        <!-- 終了予定には、起動時の環境変数 MAINTENANCE_END の値が入る（docs/maintenance.md 参照）。下の dd 内のプレースホルダーは書き換えない -->
+        <dl class="schedule">
+          <dt>終了予定</dt>
+          <dd>{{MAINTENANCE_END}}</dd>
+        </dl>
+      </section>
+
+      <p class="footer-note">メンテナンス終了後、ページを再読み込みしてください。</p>
+    </main>
+  </body>
+</html>
