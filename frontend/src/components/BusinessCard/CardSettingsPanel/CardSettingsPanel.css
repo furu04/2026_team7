@@ -115,6 +115,11 @@
 }
 
 /* スマホでは項目を 2 列にして、縦の長さを抑える */
+.card-settings-theme-note {
+  display: inline-block;
+  white-space: nowrap;
+}
+
 @media (max-width: 600px) {
   .card-settings {
     gap: 16px;

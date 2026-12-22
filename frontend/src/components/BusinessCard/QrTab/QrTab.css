@@ -6,14 +6,26 @@
   color: #ffffff;
 }
 
+/*
+  画面の高さが足りないときは、QR と ID の部分だけをスクロールさせる（ボタンは下に残す）。
+  safe center：はみ出すときは上端に寄せる（ふつうの center だと上が切れてスクロールでも見えない）
+*/
 .qr-tab-body {
   flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-color: rgba(255, 255, 255, 0.35) transparent;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: safe center;
   gap: 22px;
   padding: 24px;
+}
+
+.qr-tab-code,
+.qr-tab-actions {
+  flex-shrink: 0;
 }
 
 /* QR は読み取りやすいよう白地に置く */

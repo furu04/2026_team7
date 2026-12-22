@@ -15,9 +15,10 @@ interface CardSettingsPanelProps {
   onToggleItem: (key: CardItemKey) => void;
 }
 
-const THEMES: readonly { value: CardTheme; label: string }[] = [
+// note は、幅が狭いときに途中で折り返さないよう、まとめて次の行に送る部分
+const THEMES: readonly { value: CardTheme; label: string; note?: string }[] = [
   { value: 'dark', label: 'ダーク' },
-  { value: 'light', label: 'ライト（印刷向け）' },
+  { value: 'light', label: 'ライト', note: '（印刷向け）' },
 ];
 
 const FACE_LABEL = { front: '表面', back: '裏面' } as const;
@@ -47,7 +48,10 @@ const CardSettingsPanel = ({
               className={`card-settings-swatch card-settings-swatch--${theme.value}`}
               aria-hidden="true"
             />
-            {theme.label}
+            <span>
+              {theme.label}
+              {theme.note && <span className="card-settings-theme-note">{theme.note}</span>}
+            </span>
           </button>
         ))}
       </div>

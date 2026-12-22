@@ -5,6 +5,13 @@
   color: #ffffff;
 }
 
+/* 紺の背景に合うスクロールバーにする（白いスクロールバーが浮かないように） */
+.card-tab,
+.card-tab-side,
+.card-tab-settings {
+  scrollbar-color: rgba(255, 255, 255, 0.35) transparent;
+}
+
 /* ---------- プレビュー ---------- */
 .card-tab-preview {
   flex: 1;
@@ -182,6 +189,31 @@
   .card-tab-button,
   .card-tab-button--primary {
     font-size: 14px;
+  }
+}
+
+/*
+  高さの低いスマホ（Safari のアドレスバーを除いた高さが 760px 未満。多くの iPhone が当てはまる）
+  設定の欄だけをスクロールさせると、欄がほとんど見えなくなる。
+  そこで、タブ全体をスクロールさせ、保存ボタンだけを下に貼り付けておく。
+*/
+@media (max-width: 600px) and (max-height: 760px) {
+  .card-tab {
+    overflow-y: auto;
+  }
+
+  .card-tab-side {
+    flex: none;
+  }
+
+  .card-tab-settings {
+    flex: none;
+    overflow: visible;
+  }
+
+  .card-tab-actions {
+    position: sticky;
+    bottom: 0;
   }
 }
 
