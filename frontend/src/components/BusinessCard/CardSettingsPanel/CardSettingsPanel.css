@@ -115,7 +115,8 @@
 }
 
 /* スマホでは項目を 2 列にして、縦の長さを抑える */
-.card-settings-theme-note {
+/* ひとまとまりで折り返す部分（途中で改行しない） */
+.card-settings-nowrap {
   display: inline-block;
   white-space: nowrap;
 }

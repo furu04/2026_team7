@@ -91,6 +91,12 @@
   font-size: 16px;
 }
 
+/* 幅が狭いとき「（印刷用）」を途中で折り返さず、まとめて次の行に送る */
+.card-tab-nowrap {
+  display: inline-block;
+  white-space: nowrap;
+}
+
 .card-tab-button:disabled {
   opacity: 0.5;
   cursor: not-allowed;

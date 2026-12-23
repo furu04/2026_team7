@@ -95,7 +95,7 @@ const CardTab = ({ data, availability, cardSettings }: CardTabProps) => {
               onClick={printPdf}
               disabled={!canSave}
             >
-              PDFで保存（印刷用）
+              PDFで保存<span className="card-tab-nowrap">（印刷用）</span>
             </button>
           </div>
         </div>

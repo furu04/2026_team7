@@ -23,6 +23,15 @@ const THEMES: readonly { value: CardTheme; label: string; note?: string }[] = [
 
 const FACE_LABEL = { front: '表面', back: '裏面' } as const;
 
+// 「SNS・Webサイト」などを、語の途中ではなく「・」の後でだけ折り返すようにする
+const renderLabel = (label: string) =>
+  label.split('・').map((part, i, parts) => (
+    <span key={part} className="card-settings-nowrap">
+      {part}
+      {i < parts.length - 1 && '・'}
+    </span>
+  ));
+
 // 名刺のテーマと、表示する項目を選ぶパネル
 const CardSettingsPanel = ({
   settings,
@@ -50,7 +59,7 @@ const CardSettingsPanel = ({
             />
             <span>
               {theme.label}
-              {theme.note && <span className="card-settings-theme-note">{theme.note}</span>}
+              {theme.note && <span className="card-settings-nowrap">{theme.note}</span>}
             </span>
           </button>
         ))}
@@ -75,7 +84,7 @@ const CardSettingsPanel = ({
                   disabled={!available}
                   onChange={() => onToggleItem(item.key)}
                 />
-                <span>{item.label}</span>
+                <span>{renderLabel(item.label)}</span>
                 <span className="card-settings-face">
                   {available ? FACE_LABEL[item.face] : 'データなし'}
                 </span>
